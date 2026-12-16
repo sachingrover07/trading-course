@@ -1,172 +1,246 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1720">
-<meta name="description" content="Option Trading ki Pakki Neev: Hindi mein basics se risk management tak. Sirf education, koi tips nahi.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
-<title>Option Trading ki Pakki Neev | Stock Market Guru Ji</title>
+<meta name="theme-color" content="#0b2545">
+<meta name="description" content="Options Trading Foundations: a self-paced course from the basics of options to risk management and trading psychology. Education only.">
+<link rel="canonical" href="https://course.stockmarketguruji.co.in/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b2545'/><path d='M7 22l6-6 4 4 8-9' fill='none' stroke='%2322c55e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<title>Options Trading Foundations | Stock Market Guru Ji</title>
 <style>
-  :root { --bg:#0f1720; --card:#17212b; --line:#26323f; --text:#e8eef4; --muted:#8b9bab; --accent:#2ea6ff; --green:#2fbf71; --red:#e5534b; --gold:#f5b942; }
+  :root { --navy:#0b2545; --navy2:#13315c; --ink:#0f172a; --body:#475569; --muted:#64748b; --soft:#f5f7fb; --line:#e2e8f0;
+          --blue:#1d4ed8; --green:#16a34a; --green-soft:#dcfce7; --red:#dc2626; --r:14px; --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06); }
   * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-  .wrap { max-width:760px; margin:0 auto; padding:0 16px; }
-  header { padding:48px 0 32px; text-align:center; background:radial-gradient(ellipse at top, #1e3a5f 0%, var(--bg) 70%); }
-  .badge { display:inline-block; font-size:12px; padding:4px 12px; border:1px solid var(--line); border-radius:20px; color:var(--muted); background:var(--card); }
-  h1 { font-size:clamp(28px,6vw,42px); line-height:1.2; margin:16px 0 10px; }
-  h1 span { color:var(--accent); }
-  .lead { color:var(--muted); font-size:17px; max-width:560px; margin:0 auto 22px; }
-  .btn { display:inline-block; padding:14px 26px; font-size:17px; font-weight:700; border-radius:12px; background:var(--green); color:#fff; text-decoration:none; border:0; cursor:pointer; }
-  .btn.alt { background:var(--card); border:1px solid var(--line); color:var(--text); font-weight:600; }
-  .price { font-size:15px; color:var(--muted); margin-top:12px; }
-  .price b { font-size:26px; color:var(--text); } .price s { margin-left:6px; }
-  section { padding:34px 0; border-top:1px solid var(--line); }
-  h2 { font-size:24px; margin:0 0 16px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
-  .card h3 { margin:0 0 6px; font-size:16px; }
-  .card p { margin:0; color:var(--muted); font-size:14px; }
-  details.mod { background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:8px; }
-  details.mod summary { padding:14px 16px; cursor:pointer; font-weight:600; list-style:none; display:flex; gap:10px; align-items:center; }
+  html { scroll-behavior:smooth; scroll-padding-top:76px; }
+  body { margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:#fff; line-height:1.6; -webkit-font-smoothing:antialiased; padding-bottom:76px; }
+  a { color:inherit; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  svg.i { width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+
+  nav { position:sticky; top:0; z-index:30; background:rgba(255,255,255,.94); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; align-items:center; height:66px; gap:20px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; color:var(--navy); text-decoration:none; }
+  .brand span { width:32px; height:32px; border-radius:8px; background:var(--navy); display:grid; place-items:center; }
+  .brand svg { width:18px; height:18px; stroke:#22c55e; stroke-width:3; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+  nav .home { margin-left:auto; font-size:14px; color:var(--body); text-decoration:none; font-weight:500; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:13px 22px; border-radius:10px; font-weight:600; font-size:15.5px; text-decoration:none; border:1px solid transparent; cursor:pointer; }
+  .btn.primary { background:var(--green); color:#fff; } .btn.primary:hover { background:#15803d; }
+  .btn.ghost { background:#fff; border-color:var(--line); color:var(--navy); }
+  .btn.sm { padding:9px 16px; font-size:14px; }
+
+  .hero { background:linear-gradient(180deg,#f3f6fc,#fff); border-bottom:1px solid var(--line); padding:72px 0 64px; }
+  .hero .wrap { display:grid; grid-template-columns:1.25fr .75fr; gap:48px; align-items:start; }
+  @media (max-width:880px) { .hero .wrap { grid-template-columns:1fr; } .hero { padding:44px 0; } }
+  .eyebrow { display:inline-block; font-size:13px; font-weight:600; color:var(--blue); background:#e0e7ff; padding:6px 12px; border-radius:999px; }
+  h1 { font-size:clamp(32px,4.6vw,48px); line-height:1.1; letter-spacing:-1.2px; color:var(--navy); margin:16px 0 14px; }
+  .lead { font-size:18px; color:var(--body); margin:0 0 24px; }
+  .meta { display:flex; flex-wrap:wrap; gap:10px 22px; color:var(--muted); font-size:14.5px; }
+  .meta span { display:flex; align-items:center; gap:7px; }
+  .buy { background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 20px 50px rgba(11,37,69,.12); padding:26px; position:sticky; top:90px; }
+  .price { display:flex; align-items:baseline; gap:10px; }
+  .price b { font-size:40px; color:var(--navy); letter-spacing:-1px; } .price s { color:var(--muted); font-size:18px; }
+  .save { display:inline-block; font-size:12px; font-weight:700; color:var(--green); background:var(--green-soft); padding:3px 8px; border-radius:6px; margin:6px 0 18px; }
+  .buy .btn { width:100%; margin-bottom:10px; }
+  .buy ul { list-style:none; padding:0; margin:16px 0 0; display:grid; gap:9px; font-size:14.5px; color:var(--body); }
+  .buy li { display:flex; gap:9px; } .buy li svg { stroke:var(--green); width:18px; height:18px; margin-top:3px; }
+  .buy .fine { font-size:12.5px; color:var(--muted); margin-top:14px; text-align:center; }
+
+  section { padding:72px 0; }
+  section.soft { background:var(--soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .kicker { font-size:13px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--blue); }
+  h2 { font-size:clamp(25px,3.3vw,34px); line-height:1.2; letter-spacing:-.7px; color:var(--navy); margin:8px 0 26px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  @media (max-width:820px) { .grid3 { grid-template-columns:1fr; } }
+  .card { background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:24px; box-shadow:var(--shadow); }
+  .card h3 { margin:0 0 6px; font-size:17px; color:var(--navy); } .card p { margin:0; color:var(--body); font-size:15px; }
+
+  details.mod { background:#fff; border:1px solid var(--line); border-radius:12px; margin-bottom:10px; overflow:hidden; }
+  details.mod summary { padding:16px 20px; cursor:pointer; font-weight:600; color:var(--navy); list-style:none; display:flex; gap:14px; align-items:center; }
   details.mod summary::-webkit-details-marker { display:none; }
-  details.mod summary .n { flex:none; width:30px; height:30px; border-radius:8px; background:var(--bg); border:1px solid var(--line); display:grid; place-items:center; font-size:13px; color:var(--accent); }
-  details.mod summary .tm { margin-left:auto; color:var(--muted); font-weight:400; font-size:13px; white-space:nowrap; }
-  details.mod ul { margin:0; padding:0 16px 14px 56px; color:var(--muted); font-size:14px; }
-  .free { font-size:11px; background:var(--green); color:#fff; padding:2px 8px; border-radius:20px; font-weight:600; }
-  .lesson { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
-  .lesson table { width:100%; border-collapse:collapse; font-size:14px; margin:10px 0; }
-  .lesson th, .lesson td { border:1px solid var(--line); padding:8px; text-align:center; }
-  .lesson th { color:var(--muted); font-weight:500; }
-  .ok { color:var(--green); } .no { color:var(--red); }
-  .check li { list-style:none; margin-bottom:6px; } .check { padding:0; }
-  .faq details { border-bottom:1px solid var(--line); padding:12px 0; }
-  .faq summary { cursor:pointer; font-weight:600; }
-  .faq p { color:var(--muted); margin:8px 0 0; font-size:15px; }
-  .cta { text-align:center; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:26px 18px; }
-  .steps { text-align:left; color:var(--muted); font-size:14px; max-width:420px; margin:14px auto 0; }
-  .legal { color:var(--muted); font-size:12.5px; }
-  .legal h3 { color:var(--text); font-size:14px; margin:16px 0 4px; }
-  footer { padding:24px 0 40px; color:var(--muted); font-size:12px; text-align:center; }
-  .sticky { position:fixed; left:0; right:0; bottom:0; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:#0f1720ee; border-top:1px solid var(--line); display:flex; gap:10px; align-items:center; justify-content:center; z-index:9; backdrop-filter:blur(6px); }
-  .sticky .btn { padding:11px 20px; font-size:15px; }
-  .sticky span { font-size:14px; color:var(--muted); }
-  body { padding-bottom:70px; }
+  details.mod .n { font-size:13px; font-weight:700; color:var(--blue); width:26px; }
+  details.mod .tm { margin-left:auto; color:var(--muted); font-weight:500; font-size:14px; white-space:nowrap; }
+  details.mod summary::after { content:"+"; color:var(--muted); font-size:20px; line-height:1; margin-left:12px; }
+  details.mod[open] summary::after { content:"−"; }
+  details.mod ul { margin:0; padding:0 20px 16px 60px; color:var(--body); font-size:15px; }
+  .free { font-size:11px; font-weight:700; color:var(--green); background:var(--green-soft); padding:2px 8px; border-radius:6px; }
+
+  .lesson { background:#fff; border:1px solid var(--line); border-radius:16px; padding:28px; box-shadow:var(--shadow); }
+  .lesson p { color:var(--body); }
+  .lesson table { width:100%; border-collapse:collapse; font-size:15px; margin:16px 0; }
+  .lesson th, .lesson td { border-bottom:1px solid var(--line); padding:11px 10px; text-align:right; }
+  .lesson th:first-child, .lesson td:first-child { text-align:left; }
+  .lesson th { color:var(--muted); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.5px; }
+  .pos { color:var(--green); font-weight:600; } .neg { color:var(--red); font-weight:600; }
+  .callout { background:#eff6ff; border-left:4px solid var(--blue); border-radius:8px; padding:14px 18px; color:#1e3a8a; }
+
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:820px) { .two { grid-template-columns:1fr; } }
+  .list { list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+  .list li { display:flex; gap:10px; color:var(--body); }
+  .yes svg { stroke:var(--green); margin-top:3px; } .no svg { stroke:var(--red); margin-top:3px; }
+
+  .faq details { border-bottom:1px solid var(--line); padding:18px 0; }
+  .faq summary { cursor:pointer; font-weight:600; font-size:16.5px; color:var(--navy); list-style:none; display:flex; justify-content:space-between; gap:14px; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:"+"; color:var(--muted); font-size:20px; line-height:1; }
+  .faq details[open] summary::after { content:"−"; }
+  .faq p { color:var(--body); margin:10px 0 0; }
+
+  .cta { background:var(--navy); border-radius:20px; padding:52px 32px; text-align:center; color:#fff; }
+  .cta h2 { color:#fff; margin-bottom:10px; } .cta p { color:#cbd5e1; margin:0 0 24px; }
+  .cta .btn.ghost { background:transparent; color:#fff; border-color:#334e7a; }
+  .steps { display:flex; justify-content:center; gap:28px; flex-wrap:wrap; margin-top:26px; color:#cbd5e1; font-size:14px; }
+  .steps b { color:#22c55e; margin-right:6px; }
+
+  .risk { border:1px solid #fde68a; background:#fffbeb; border-radius:var(--r); padding:20px 24px; color:#78350f; font-size:14px; }
+  footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); font-size:13.5px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 22px; justify-content:space-between; }
+  footer a { text-decoration:none; margin-right:16px; } footer a:hover { color:var(--navy); }
+
+  .bar { position:fixed; left:0; right:0; bottom:0; z-index:20; background:#fff; border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(15,23,42,.06); padding:12px 24px calc(12px + env(safe-area-inset-bottom)); display:flex; align-items:center; justify-content:center; gap:16px; }
+  .bar span { font-size:14px; color:var(--muted); } .bar b { color:var(--navy); font-size:18px; }
 </style>
 </head>
 <body>
 
-<header>
+<nav><div class="wrap">
+  <a class="brand" href="https://stockmarketguruji.co.in/"><span><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-9"/></svg></span>Stock Market Guru Ji</a>
+  <a class="home" href="https://stockmarketguruji.co.in/">Home</a>
+  <a class="btn primary sm" href="#enroll">Enroll</a>
+</div></nav>
+
+<header class="hero">
   <div class="wrap">
-    <span class="badge">📘 Hindi course · Sirf education · Koi tips nahi</span>
-    <h1>Option Trading ki <span>Pakki Neev</span></h1>
-    <p class="lead">Basics se lekar risk management aur trading psychology tak. Aasaan Hindi mein, chart aur examples ke saath, taaki aap khud samajh kar faisla le sako.</p>
-    <a class="btn join" href="#join">👉 Course join karo</a>
-    <div class="price">Sirf <b class="pNow">₹499</b><s class="pOld">₹999</s> · ek baar ki fee · lifetime access</div>
+    <div>
+      <span class="eyebrow">Self-paced online course · Education only</span>
+      <h1>Options Trading Foundations</h1>
+      <p class="lead">Go from the basics of options to reading charts, managing risk and building your own rule-based trading plan, explained in simple Hindi with practical examples.</p>
+      <div class="meta">
+        <span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><b class="nMods">8</b>&nbsp;modules</span>
+        <span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>~9 hours of video</span>
+        <span><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Hindi, with English terms</span>
+        <span><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Lifetime access</span>
+      </div>
+    </div>
+    <aside class="buy" id="enroll">
+      <div class="price"><b class="pNow">₹499</b><s class="pOld">₹999</s></div>
+      <span class="save" id="save"></span>
+      <a class="btn primary" id="payBtn" href="#" target="_blank" rel="noopener">Enroll now</a>
+      <a class="btn ghost" id="askBtn" href="#" target="_blank" rel="noopener">Ask a question</a>
+      <ul>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Recorded video lessons</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>PDF notes &amp; chart cheat sheet</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Quiz after every module</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Private student group</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Free journal &amp; calculator app</li>
+      </ul>
+      <div class="fine"><span class="refundDays">7</span>-day refund policy · One-time payment</div>
+    </aside>
   </div>
 </header>
 
-<main class="wrap">
-
-  <section>
-    <h2>Yeh course kiske liye hai?</h2>
-    <div class="grid">
-      <div class="card"><h3>🌱 Naye log</h3><p>Jo option trading shuru karna chahte hain par CE, PE, premium, expiry samajh nahi aata.</p></div>
-      <div class="card"><h3>💸 Paisa gawa chuke</h3><p>Jinka account baar-baar SL, overtrading ya revenge trading se toot-ta hai.</p></div>
-      <div class="card"><h3>📊 Chart seekhne wale</h3><p>Jo candlestick, support-resistance aur trend khud padhna seekhna chahte hain.</p></div>
+<section>
+  <div class="wrap">
+    <div class="kicker">Who it's for</div>
+    <h2>Built for traders who want to do it properly</h2>
+    <div class="grid3">
+      <div class="card"><h3>New to options</h3><p>You want to start trading options but terms like CE, PE, premium and expiry still feel confusing.</p></div>
+      <div class="card"><h3>Losing money repeatedly</h3><p>Your account keeps getting hit by stop losses, overtrading or revenge trades and you want to fix the process.</p></div>
+      <div class="card"><h3>Learning to read charts</h3><p>You want to read candlesticks, support, resistance and trends on your own instead of following others.</p></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <h2>Aap kya seekhoge</h2>
+<section class="soft">
+  <div class="wrap">
+    <div class="kicker">Curriculum</div>
+    <h2>What you'll learn</h2>
     <div id="modules"></div>
-    <p class="legal" style="margin-top:10px">Sab examples purane (3 mahine se zyada purane) charts se hain. Course mein koi live call, stock recommendation ya "yeh kharido" nahi hai.</p>
-  </section>
+    <p style="color:var(--muted);font-size:14px;margin-top:14px">All examples use historical charts that are at least three months old. The course contains no live calls or stock recommendations.</p>
+  </div>
+</section>
 
-  <section>
-    <h2>🎁 Free sample lesson: CE aur PE asal mein hai kya?</h2>
+<section>
+  <div class="wrap">
+    <div class="kicker">Free preview</div>
+    <h2>Sample lesson: what CE and PE really mean</h2>
     <div class="lesson">
-      <p><b>Call Option (CE)</b> tab faayda deta hai jab bhaav <span class="ok">upar</span> jaata hai. <b>Put Option (PE)</b> tab faayda deta hai jab bhaav <span class="no">neeche</span> jaata hai.</p>
-      <p>Option kharidne par aap <b>premium</b> dete ho. Yahi aapka sabse bada nuksaan ho sakta hai, isse zyada nahi.</p>
-      <p><b>Ek seekhne wala example</b> (kalpanik numbers):<br>Index 25,000 par hai. 25,000 CE ka premium ₹100 hai, lot size 75. Kul kharcha = 100 × 75 = <b>₹7,500</b>.</p>
+      <p>A <b>Call option (CE)</b> gains when the price goes <span class="pos">up</span>. A <b>Put option (PE)</b> gains when the price goes <span class="neg">down</span>. When you buy an option you pay a <b>premium</b>, and that premium is the most you can lose.</p>
+      <p><b>A learning example</b> (hypothetical numbers): the index is at 25,000. The 25,000 CE costs ₹100 and the lot size is 75, so the total cost is 100 × 75 = <b>₹7,500</b>.</p>
       <table>
-        <tr><th>Expiry par index</th><th>CE ki value</th><th>Faayda / Nuksaan</th></tr>
-        <tr><td>24,800</td><td>₹0</td><td class="no">−₹7,500</td></tr>
-        <tr><td>25,000</td><td>₹0</td><td class="no">−₹7,500</td></tr>
+        <tr><th>Index at expiry</th><th>CE value</th><th>Profit / loss</th></tr>
+        <tr><td>24,800</td><td>₹0</td><td class="neg">−₹7,500</td></tr>
+        <tr><td>25,000</td><td>₹0</td><td class="neg">−₹7,500</td></tr>
         <tr><td>25,100</td><td>₹100</td><td>₹0 (breakeven)</td></tr>
-        <tr><td>25,250</td><td>₹250</td><td class="ok">+₹11,250</td></tr>
+        <tr><td>25,250</td><td>₹250</td><td class="pos">+₹11,250</td></tr>
       </table>
-      <p><b>Seekh:</b> sirf "upar jayega" sahi hona kaafi nahi. Bhaav <b>kitna</b> aur <b>kitni jaldi</b> jaata hai, yeh bhi zaroori hai, kyunki har din <b>time decay (theta)</b> premium khaata hai. Isi wajah se zyada log option kharid kar paisa gawate hain. Poore course mein hum yeh sab detail mein, risk ke saath, seekhte hain.</p>
-      <p class="legal">Lot size aur numbers sirf samjhane ke liye hain; asli lot size exchange badalta rehta hai.</p>
+      <div class="callout"><b>Key lesson:</b> being right about the direction is not enough. <i>How far</i> and <i>how fast</i> the price moves matters too, because time decay (theta) eats into the premium every day. This is why most option buyers lose money, and it is exactly what the course teaches you to manage.</div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:0">Numbers and lot size are for illustration only; actual lot sizes are set by the exchange and change from time to time.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <h2>Saath mein kya milega</h2>
-    <ul class="check">
-      <li>✅ Recorded video lessons, Hindi mein, apne time par dekho</li>
-      <li>✅ PDF notes aur chart patterns ki cheat sheet</li>
-      <li>✅ Har module ke baad chhota quiz</li>
-      <li>✅ Free <a href="https://journal.stockmarketguruji.co.in/" style="color:var(--accent)">Trading Journal & Calculator app</a>: position size, risk-reward, apne trades ka hisaab</li>
-      <li>✅ Doubts ke liye students ka Telegram group (sirf padhai ki baat, koi tips nahi)</li>
-    </ul>
-  </section>
+<section class="soft">
+  <div class="wrap two">
+    <div class="card"><h3 style="margin-bottom:14px">What's included</h3>
+      <ul class="list yes">
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Recorded video lessons you can watch at your own pace</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>PDF notes and a chart-pattern cheat sheet</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>A short quiz after every module</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>The free <a href="https://journal.stockmarketguruji.co.in/" style="color:var(--blue)">Trading Journal &amp; Calculator</a> app</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>A private Telegram group for study doubts</li>
+      </ul>
+    </div>
+    <div class="card"><h3 style="margin-bottom:14px">What's not included</h3>
+      <ul class="list no">
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Live calls, stock tips or "buy this tomorrow"</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Any promise of profit or fixed returns</li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Managing your money or trading on your behalf</li>
+      </ul>
+      <p style="color:var(--muted);font-size:14px;margin:16px 0 0">Trading involves real risk. This course teaches you to make better-informed decisions with controlled risk; it does not guarantee profits.</p>
+    </div>
+  </div>
+</section>
 
-  <section>
-    <h2>Saaf baat: course mein kya NAHI hai</h2>
-    <ul class="check">
-      <li>❌ Koi live call, stock tip ya "kal yeh lo"</li>
-      <li>❌ Koi pakka profit ya fixed return ka vaada</li>
-      <li>❌ Aapke paise ko manage karna ya aapki jagah trade lena</li>
-    </ul>
-    <p class="legal">Trading mein paisa doob sakta hai. SEBI ki study ke mutabik F&O mein 10 mein se lagbhag 9 retail traders ko nuksaan hota hai. Yeh course aapko samajhdaari se aur kam risk ke saath faisla lena sikhata hai; munafa ki guarantee nahi deta.</p>
-  </section>
+<section>
+  <div class="wrap faq">
+    <div class="kicker">FAQ</div>
+    <h2>Frequently asked questions</h2>
+    <details><summary>What language is the course in?</summary><p>Simple Hindi, with standard English trading terms explained clearly.</p></details>
+    <details><summary>How long do I have access?</summary><p>Lifetime access with a one-time payment, including any lessons we add later.</p></details>
+    <details><summary>Will I get daily calls or tips?</summary><p>No. This is an education-only course. We do not advise buying or selling any security.</p></details>
+    <details><summary>Do I need any prior knowledge?</summary><p>No. The course starts from the basics. All you need is a demat account and the commitment to learn.</p></details>
+    <details><summary>How do I get access after paying?</summary><p>Send us your payment screenshot or payment ID on Telegram. You'll receive your course link and group invite within 24 hours.</p></details>
+    <details><summary>Can I get a refund?</summary><p>Yes. Within <span class="refundDays">7</span> days of payment, if you have watched less than half of the lessons, you get a full refund. See our <a href="https://stockmarketguruji.co.in/policies.html#refund" style="color:var(--blue)">Refund Policy</a>.</p></details>
+  </div>
+</section>
 
-  <section class="faq">
-    <h2>Aksar pooche jaane wale sawaal</h2>
-    <details><summary>Course kis bhasha mein hai?</summary><p>Hindi (Hinglish) mein. Mushkil shabdon ko aasaan tareeke se samjhaya gaya hai.</p></details>
-    <details><summary>Kitne din tak dekh sakte hain?</summary><p>Ek baar fee dene par lifetime access. Naye lessons judne par woh bhi milenge.</p></details>
-    <details><summary>Kya isme daily calls ya tips milengi?</summary><p>Nahi. Yeh sirf education course hai. Hum kisi stock ko kharidne ya bechne ki salah nahi dete.</p></details>
-    <details><summary>Mujhe pehle se kuch aana chahiye?</summary><p>Nahi. Bilkul shuru se padhaya gaya hai. Bas Demat account aur thodi lagan chahiye.</p></details>
-    <details><summary>Payment ke baad access kaise milega?</summary><p>Payment ke baad screenshot ya payment ID bhejo. 24 ghante ke andar course ka link aur group invite mil jayega.</p></details>
-    <details><summary>Paisa wapas mil sakta hai?</summary><p class="refundTxt">Haan. Payment ke 7 din ke andar, agar aapne aadhe se kam lessons dekhe hain, toh bina sawaal poori fee wapas.</p></details>
-  </section>
-
-  <section id="join">
+<section style="padding-top:0">
+  <div class="wrap">
     <div class="cta">
-      <h2 style="margin-bottom:6px">Aaj hi seekhna shuru karo</h2>
-      <div class="price">Sirf <b class="pNow">₹499</b><s class="pOld">₹999</s></div>
-      <div style="margin-top:16px"><a class="btn" id="payBtn" href="#" target="_blank" rel="noopener">💳 Pay karke join karo</a></div>
-      <div style="margin-top:10px"><a class="btn alt" id="askBtn" href="#" target="_blank" rel="noopener">💬 Pehle sawaal poocho</a></div>
-      <ol class="steps">
-        <li>Upar wale button se payment karo (UPI / card).</li>
-        <li>Payment ka screenshot ya ID Telegram par bhejo.</li>
-        <li>24 ghante mein course link aur group invite mil jayega.</li>
-      </ol>
+      <h2>Start building your foundation today</h2>
+      <p>One-time fee of <b class="pNow" style="color:#fff">₹499</b>. Learn at your own pace.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn primary payLink" href="#" target="_blank" rel="noopener">Enroll now</a>
+        <a class="btn ghost askLink" href="#" target="_blank" rel="noopener">Ask a question</a>
+      </div>
+      <div class="steps"><span><b>1</b>Pay securely</span><span><b>2</b>Share your payment ID</span><span><b>3</b>Get access within 24 hours</span></div>
     </div>
-  </section>
+    <div class="risk" style="margin-top:28px"><b>Disclaimer.</b> This course is for educational purposes only and is not investment advice or a recommendation to buy, sell or hold any security. Stock Market Guru Ji is not registered with SEBI as an investment adviser or research analyst. Only historical market data (at least three months old) is used for teaching. Trading in securities and derivatives involves substantial risk of loss; according to a SEBI study, about 9 out of 10 individual traders in equity F&amp;O incurred net losses.</div>
+  </div>
+</section>
 
-  <section class="legal" id="policies">
-    <h2 style="font-size:18px">Niyam aur disclaimer</h2>
-    <h3>Educational disclaimer</h3>
-    <p>Yeh course sirf shiksha (education) ke liye hai. Ismein di gayi koi bhi jaankari kharidne, bechne ya kisi security mein nivesh karne ki salah nahi hai. Hum SEBI registered investment adviser ya research analyst nahi hain. Koi bhi trade lene se pehle apne registered financial adviser se salah lein. Trading mein poora paisa doobne ka khatra hai.</p>
-    <h3>Market data</h3>
-    <p>Course mein sirf purane (kam se kam 3 mahine purane) market data aur charts ka istemaal seekhane ke liye kiya gaya hai.</p>
-    <h3>Refund policy</h3>
-    <p class="refundTxt">Payment ke 7 din ke andar, agar aapne aadhe se kam lessons dekhe hain, toh poori fee wapas. Refund 7 working days mein usi payment method par aata hai.</p>
-    <h3>Contact</h3>
-    <p>Sawaal ya shikayat ke liye Telegram par sampark karein: <a id="contactLink" href="#" style="color:var(--accent)"></a></p>
-  </section>
-</main>
+<footer><div class="wrap">
+  <div>© <span id="yr"></span> Stock Market Guru Ji · Education only</div>
+  <div><a href="https://stockmarketguruji.co.in/policies.html#terms">Terms</a><a href="https://stockmarketguruji.co.in/policies.html#privacy">Privacy</a><a href="https://stockmarketguruji.co.in/policies.html#refund">Refunds</a><a href="https://stockmarketguruji.co.in/policies.html#contact">Contact</a></div>
+</div></footer>
 
-<footer>© <span id="yr"></span> Stock Market Guru Ji · Education only</footer>
-
-<div class="sticky"><span><b class="pNow">₹499</b> · lifetime</span><a class="btn join" href="#join">Join karo</a></div>
+<div class="bar"><span><b class="pNow">₹499</b> · lifetime access</span><a class="btn primary sm payLink" href="#" target="_blank" rel="noopener">Enroll now</a></div>
 
 <script>
-// ===================== Yahan badlo =====================
-// payLink: Razorpay / Instamojo / Topmate ka payment page link (khaali ho toh button Telegram par le jayega)
+// ===================== Settings =====================
+// payLink: Razorpay / Instamojo / Topmate payment page (empty = buttons open Telegram)
 const CONFIG = {
   price: 499,
   oldPrice: 999,
@@ -174,31 +248,34 @@ const CONFIG = {
   telegram: "https://t.me/stockmarketguruji07",
   refundDays: 7
 };
-// Course ke modules: naam, kitna time, lessons. free:true wala "Free" dikhta hai.
+// Modules: title, duration, lessons. free:true shows a "Free preview" tag.
 const MODULES = [
-  { t: "Share market aur F&O ki shuruaat", tm: "45 min", free: true, l: ["Index, stock, future aur option mein farak", "Lot size, expiry, margin kya hai", "Broker app mein option chain kaise kholein"] },
-  { t: "Call (CE) aur Put (PE) poori tarah", tm: "1 ghanta", l: ["ITM, ATM, OTM", "Premium kaise banta hai: intrinsic + time value", "Expiry par payoff samajhna"] },
-  { t: "Option Greeks aasaan Hindi mein", tm: "1 ghanta", l: ["Delta: bhaav badalne par premium kitna", "Theta: time decay kyun nuksaan karata hai", "Vega aur IV: event ke din premium kyun girta hai"] },
-  { t: "Chart padhna", tm: "1.5 ghante", l: ["Candlestick ke 10 zaroori pattern", "Support, resistance aur trend line", "Volume aur breakout ki pehchaan", "Multi-timeframe dekhna"] },
-  { t: "Option chain aur OI", tm: "1 ghanta", l: ["Open Interest kya batata hai", "PCR aur max pain ka sahi matlab (aur galatfehmiyan)", "OI data ki seemayein"] },
-  { t: "Risk management (sabse zaroori)", tm: "1.5 ghante", l: ["Ek trade mein capital ka kitna % risk", "Position size kaise nikalein", "Risk : Reward aur win rate ka rishta", "Stop loss kahan aur kyun"] },
-  { t: "Trading psychology", tm: "1 ghanta", l: ["FOMO, revenge aur lalach se bachna", "Overtrading kaise pehchanein", "Har din ka routine aur niyam"] },
-  { t: "Apni trading plan aur journal", tm: "45 min", l: ["Apna setup likhna aur test karna", "Journal se galtiyan pakadna", "Pehle paper trading, phir chhota capital"] }
+  { t: "Stock market & F&O fundamentals", tm: "45 min", free: true, l: ["Index, stocks, futures and options: the differences", "Lot size, expiry and margin explained", "Opening and reading the option chain in your broker app"] },
+  { t: "Call and put options in depth", tm: "1 hr", l: ["ITM, ATM and OTM options", "How premium is priced: intrinsic and time value", "Understanding payoff at expiry"] },
+  { t: "Option Greeks made simple", tm: "1 hr", l: ["Delta: how much premium moves with price", "Theta: why time decay hurts buyers", "Vega and IV: why premiums crush after events"] },
+  { t: "Reading price charts", tm: "1.5 hrs", l: ["10 essential candlestick patterns", "Support, resistance and trend lines", "Volume and confirming breakouts", "Using multiple timeframes"] },
+  { t: "Option chain & open interest", tm: "1 hr", l: ["What open interest tells you", "PCR and max pain: real meaning and common myths", "Limits of OI data"] },
+  { t: "Risk management", tm: "1.5 hrs", l: ["How much capital to risk per trade", "Calculating position size", "Risk-reward and win rate", "Where to place a stop loss, and why"] },
+  { t: "Trading psychology", tm: "1 hr", l: ["Handling FOMO, revenge trading and greed", "Recognising overtrading", "Building a daily routine and rules"] },
+  { t: "Building your trading plan & journal", tm: "45 min", l: ["Writing down and testing your setup", "Using a journal to find your mistakes", "Paper trading first, then small capital"] }
 ];
-// ======================================================
+// ===================================================
 
-const $ = s => document.querySelectorAll(s);
+const $$ = s => document.querySelectorAll(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-$(".pNow").forEach(e => e.textContent = "₹" + CONFIG.price.toLocaleString("en-IN"));
-$(".pOld").forEach(e => { if (CONFIG.oldPrice > CONFIG.price) e.textContent = "₹" + CONFIG.oldPrice.toLocaleString("en-IN"); else e.remove(); });
-$(".refundTxt").forEach(e => e.textContent = e.textContent.replace(/\d+ din/, CONFIG.refundDays + " din"));
-const pay = document.getElementById("payBtn"), ask = document.getElementById("askBtn"), cl = document.getElementById("contactLink");
-pay.href = CONFIG.payLink || CONFIG.telegram;
-if (!CONFIG.payLink) pay.textContent = "💬 Telegram par join karo";
-ask.href = cl.href = CONFIG.telegram; cl.textContent = CONFIG.telegram.replace("https://", "");
+const inr = n => "₹" + n.toLocaleString("en-IN");
+$$(".pNow").forEach(e => e.textContent = inr(CONFIG.price));
+const off = CONFIG.oldPrice > CONFIG.price ? Math.round((1 - CONFIG.price / CONFIG.oldPrice) * 100) : 0;
+$$(".pOld").forEach(e => off ? e.textContent = inr(CONFIG.oldPrice) : e.remove());
+const sv = document.getElementById("save"); if (off) sv.textContent = `Save ${off}%`; else sv.remove();
+$$(".refundDays").forEach(e => e.textContent = CONFIG.refundDays);
+const pay = CONFIG.payLink || CONFIG.telegram;
+["#payBtn", ".payLink"].forEach(s => $$(s).forEach(a => { a.href = pay; if (!CONFIG.payLink) a.textContent = "Enroll via Telegram"; }));
+["#askBtn", ".askLink"].forEach(s => $$(s).forEach(a => a.href = CONFIG.telegram));
+$$(".nMods").forEach(e => e.textContent = MODULES.length);
 document.getElementById("yr").textContent = new Date().getFullYear();
 document.getElementById("modules").innerHTML = MODULES.map((m, i) =>
-  `<details class="mod"${i === 0 ? " open" : ""}><summary><span class="n">${i + 1}</span>${esc(m.t)} ${m.free ? '<span class="free">Free</span>' : ""}<span class="tm">${esc(m.tm)}</span></summary>
+  `<details class="mod"${i === 0 ? " open" : ""}><summary><span class="n">${String(i + 1).padStart(2, "0")}</span>${esc(m.t)}${m.free ? ' <span class="free">Free preview</span>' : ""}<span class="tm">${esc(m.tm)}</span></summary>
    <ul>${m.l.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>`).join("");
 </script>
 </body>
