@@ -161,8 +161,8 @@
       </div>
     </div>
     <aside class="buy float-in" id="enroll">
-      <div class="soon">Coming soon</div>
-      <div class="plabel">Launch price</div>
+      <div class="soon">Coming soon · date not fixed yet</div>
+      <div class="plabel">Planned launch price</div>
       <div class="price"><b class="pNow">₹499</b><s class="pOld">₹999</s></div>
       <span class="save" id="save"></span>
       <a class="btn primary" id="payBtn" href="#" target="_blank" rel="noopener">Join the waitlist</a>
@@ -251,9 +251,9 @@
     <details><summary>How long do I have access?</summary><p>Lifetime access with a one-time payment, including any lessons we add later.</p></details>
     <details><summary>Will I get daily calls or tips?</summary><p>No. This is an education-only course. We do not advise buying or selling any security.</p></details>
     <details><summary>Do I need any prior knowledge?</summary><p>No. The course starts from the basics. All you need is a demat account and the commitment to learn.</p></details>
-    <details><summary>When will the course launch?</summary><p>The course is being recorded now. Join the waitlist by email and we will email you the launch date and enrollment details first.</p></details>
+    <details><summary>When will the course launch?</summary><p>The course is being recorded now and the launch date is not fixed yet. Join the waitlist by email and we will email you the date, the final price and the enrollment details before enrollment opens. No payment is taken until then.</p></details>
     <details><summary>Do I have to pay to join the waitlist?</summary><p>No. Joining the waitlist is free and does not commit you to buying the course.</p></details>
-    <details><summary>Can I get a refund?</summary><p>Yes. Within <span class="refundDays">7</span> days of payment, if you have watched less than half of the lessons, you get a full refund. See our <a href="https://stockmarketguruji.co.in/policies.html#refund" style="color:var(--blue)">Refund Policy</a>.</p></details>
+    <details><summary>Can I get a refund?</summary><p>Yes. Once the course opens, within <span class="refundDays">7</span> days of payment, if you have watched less than half of the lessons, you get a full refund. See our <a href="https://stockmarketguruji.co.in/policies.html#refund" style="color:var(--blue)">Refund Policy</a>.</p></details>
   </div>
 </section>
 
@@ -284,7 +284,7 @@
 // payLink: Razorpay / Instamojo / Topmate payment page (empty = buttons open a waitlist email)
 const CONFIG = {
   price: 499,
-  oldPrice: 999,
+  oldPrice: 0,  // no strike-through price: the course has never been sold at a higher price
   payLink: "",
   waitlist: "mailto:infocmstech24@gmail.com?subject=" + encodeURIComponent("Course waitlist: Options Trading Foundations") + "&body=" + encodeURIComponent("Hi, please add me to the waitlist for the Options Trading Foundations course.\n\nName:\nPhone (optional):\n"),
   ask: "mailto:infocmstech24@gmail.com?subject=" + encodeURIComponent("Question about the Options Trading Foundations course"),
