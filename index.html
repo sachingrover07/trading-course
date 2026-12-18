@@ -166,7 +166,7 @@
       <div class="price"><b class="pNow">₹499</b><s class="pOld">₹999</s></div>
       <span class="save" id="save"></span>
       <a class="btn primary" id="payBtn" href="#" target="_blank" rel="noopener">Join the waitlist</a>
-      <p class="wl">Send us a quick email to join. We'll let you know first when enrollment opens, at the launch price.</p>
+      <p class="wl">Fill in a short form (name and WhatsApp or email) to join. We'll tell you the date and price first, before enrollment opens.</p>
       <a class="btn ghost" id="askBtn" href="#" target="_blank" rel="noopener">Ask a question</a>
       <ul>
         <li><svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Recorded video lessons</li>
@@ -251,7 +251,7 @@
     <details><summary>How long do I have access?</summary><p>Lifetime access with a one-time payment, including any lessons we add later.</p></details>
     <details><summary>Will I get daily calls or tips?</summary><p>No. This is an education-only course. We do not advise buying or selling any security.</p></details>
     <details><summary>Do I need any prior knowledge?</summary><p>No. The course starts from the basics. All you need is a demat account and the commitment to learn.</p></details>
-    <details><summary>When will the course launch?</summary><p>The course is being recorded now and the launch date is not fixed yet. Join the waitlist by email and we will email you the date, the final price and the enrollment details before enrollment opens. No payment is taken until then.</p></details>
+    <details><summary>When will the course launch?</summary><p>The course is being recorded now and the launch date is not fixed yet. Join the waitlist with the short form and we will tell you the date, the final price and the enrollment details before enrollment opens. No payment is taken until then.</p></details>
     <details><summary>Do I have to pay to join the waitlist?</summary><p>No. Joining the waitlist is free and does not commit you to buying the course.</p></details>
     <details><summary>Can I get a refund?</summary><p>Yes. Once the course opens, within <span class="refundDays">7</span> days of payment, if you have watched less than half of the lessons, you get a full refund. See our <a href="https://stockmarketguruji.co.in/policies.html#refund" style="color:var(--blue)">Refund Policy</a>.</p></details>
   </div>
@@ -286,7 +286,7 @@ const CONFIG = {
   price: 499,
   oldPrice: 0,  // no strike-through price: the course has never been sold at a higher price
   payLink: "",
-  waitlist: "mailto:infocmstech24@gmail.com?subject=" + encodeURIComponent("Course waitlist: Options Trading Foundations") + "&body=" + encodeURIComponent("Hi, please add me to the waitlist for the Options Trading Foundations course.\n\nName:\nPhone (optional):\n"),
+  waitlist: "https://stockmarketguruji.co.in/courses.html?c=options#waitlist",  // short form there; it reaches us instantly
   ask: "mailto:infocmstech24@gmail.com?subject=" + encodeURIComponent("Question about the Options Trading Foundations course"),
   refundDays: 7
 };
